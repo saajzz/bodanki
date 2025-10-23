@@ -1,0 +1,181 @@
+.dashboard-container {
+    min-height: 100vh;
+    background-color: #1E1E2E;
+}
+
+.dashboard-nav {
+    background-color: #313244;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+    color: #89B4FA;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #CDD6F4;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: #45475A;
+}
+
+.nav-links a.active {
+    background-color: #89B4FA;
+    color: #1E1E2E;
+}
+
+.dashboard-main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.stats-card {
+    background: #313244;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #89B4FA;
+    margin: 10px 0;
+}
+
+.chart-container {
+    background: #313244;
+    padding: 20px;
+    border-radius: 12px;
+    grid-column: span 2;
+}
+
+.quick-actions {
+    background: #313244;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-btn {
+    background: #89B4FA;
+    color: #1E1E2E;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #B4BEFE;
+    transform: translateX(5px);
+}
+
+.activity-container {
+    background: #313244;
+    padding: 20px;
+    border-radius: 12px;
+    grid-column: span 2;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.activity-list {
+    margin-top: 0;
+    padding: 10px;
+    background: #313244;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.activity-item {
+    padding: 12px;
+    border-bottom: 1px solid #45475A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-info {
+    flex-grow: 1;
+}
+
+.activity-description {
+    font-size: 14px;
+    color: #CDD6F4;
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.activity-time {
+    font-size: 14px;
+    color: #A6ADC8;
+    white-space: nowrap;
+}
+
+.activity-type {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.activity-type.review {
+    background-color: #89B4FA;
+    color: white;
+}
+
+.activity-type.create {
+    background-color: #A6E3A1;
+    color: white;
+}
+
+.study-progress {
+    background-color: #313244;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.progress-chart {
+    margin-top: 1rem;
+    height: 200px;
+    /* We'll add chart styling later */
+} 

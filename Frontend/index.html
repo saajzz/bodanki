@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Bodanki </title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Add favicon -->
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <!-- Android Chrome -->
+  <link rel="manifest" href="./site.webmanifest">
+  <!-- Safari -->
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#89B4FA">
+  <!-- Windows -->
+  <meta name="msapplication-TileColor" content="#1E1E2E">
+  <meta name="theme-color" content="#1E1E2E">
+</head>
+<body>
+  <div class="container">
+    <h1> Bodanki </h1>
+
+    <!-- Login Form -->
+    <form class="login-container" id="loginForm" onsubmit="return false;">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button id="loginButton">Login</button>
+      <p class="switch-form">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+    </form>
+
+    <form class="login-container" id="registerForm" style="display: none;" onsubmit="return false;">
+      <h2>Register</h2>
+      <input type="text" id="registerUsername" placeholder="Username" required />
+      <input type="email" id="registerEmail" placeholder="Email" required />
+      <input type="password" id="registerPassword" placeholder="Password" required />
+      <button id="registerButton">Register</button>
+      <p class="switch-form">Already have an account? <a href="#" id="showLogin">Login</a></p>
+    </form>
+
+    <!-- Deck Management (initially hidden) -->
+    <div class="deck-container" id="deckContainer" style="display: none;">
+        <select id="deckSelector" class="deck-selector">
+            <option value="">Select Deck</option>
+        </select>
+        <button class="create-deck-btn" id="createDeck">Create New Deck</button>
+        <button class="study-deck-btn" id="studyDeck">Study Deck</button>
+    </div>
+
+    <!-- Flashcard Form (initially hidden) -->
+    <div class="form-container" id="flashcardForm" style="display: none;">
+      <input type="text" id="question" placeholder="Enter question" />
+      <input type="text" id="answer" placeholder="Enter answer" />
+      <button id="addFlashcard">Add Flashcard</button>
+    </div>
+
+    <!-- Flashcards display -->
+    <div class="flashcards-container" id="flashcardsContainer" style="display: none;">
+      <h2>Your Flashcards</h2>
+      <div id="flashcardList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

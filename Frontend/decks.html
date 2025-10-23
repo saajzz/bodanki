@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    <meta name="tiny-api-key" content="5p602lvd566ekgjgah17eqe53qnts0cu5wcygqt8e9wy7zgb">
+    <title>Bodanki - My Decks</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#1E1E2E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Add TinyMCE -->
+    <script src="https://cdn.tiny.cloud/1/5p602lvd566ekgjgah17eqe53qnts0cu5wcygqt8e9wy7zgb/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    
+    <!-- Add Prism.js for code highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-cpp.min.js"></script>
+    
+    <!-- Add KaTeX for LaTeX support -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="dashboard-nav">
+            <div class="nav-brand">Bodanki</div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="decks.html" class="active">My Decks</a>
+                <a href="#" id="userProfile">Profile</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="deck-manager">
+                <div class="deck-tabs">
+                    <button class="tab-btn active" data-tab="study">Study Decks</button>
+                    <button class="tab-btn" data-tab="edit">Manage Decks</button>
+                </div>
+                
+                <!-- Study Decks Tab -->
+                <div class="tab-content active" id="studyTab">
+                    <div class="deck-list">
+                        <h3>All Decks</h3>
+                        <div id="decksList">
+                            <!-- Decks will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Edit Tab -->
+                <div class="tab-content" id="editTab">
+                    <div class="deck-actions">
+                        <button class="create-deck-btn" id="createDeckBtn">
+                            <span class="material-icons">add</span>
+                            Create New Deck
+                        </button>
+                    </div>
+                    <div class="deck-accordion" id="deckAccordion">
+                        <!-- Decks for editing will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Modal -->
+            <div id="cardModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="modalTitle">Add New Card</h2>
+                    <form id="cardForm">
+                        <div class="form-group">
+                            <label for="questionEditor">Question</label>
+                            <textarea id="questionEditor" name="question"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="answerEditor">Answer</label>
+                            <textarea id="answerEditor" name="answer"></textarea>
+                        </div>
+                        <button type="submit" id="saveCard" class="primary-btn">Save Card</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        tinymce.init({
+            selector: '#questionEditor, #answerEditor',
+            plugins: 'code codesample link lists table',
+            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright | bullist numlist | codesample code',
+            codesample_languages: [
+                { text: 'JavaScript', value: 'javascript' },
+                { text: 'Python', value: 'python' },
+                { text: 'Java', value: 'java' },
+                { text: 'C++', value: 'cpp' }
+            ],
+            height: 300,
+            promotion: false,
+            branding: false,
+            content_css: 'default',
+            setup: function(editor) {
+                editor.on('init', function() {
+                    console.log('Editor initialized:', editor.id);
+                });
+            }
+        });
+    </script>
+    <script src="decks.js"></script>
+</body>
+</html> 

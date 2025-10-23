@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodanki - Dashboard</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#1E1E2E">
+    <!-- Styles -->
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <div class="nav-brand">Bodanki</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="decks.html">My Decks</a>
+                <a href="#" id="userProfile">Profile</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </nav>
+
+        <div class="dashboard-grid">
+            <!-- Statistics Cards -->
+            <div class="stats-card">
+                <h3>Total Cards</h3>
+                <div id="totalCards" class="stat-number">0</div>
+            </div>
+            <div class="stats-card">
+                <h3>Total Decks</h3>
+                <div id="totalDecks" class="stat-number">0</div>
+            </div>
+            <div class="stats-card">
+                <h3>Due Today</h3>
+                <div id="dueToday" class="stat-number">0</div>
+            </div>
+            <div class="stats-card">
+                <h3>Mastered Cards</h3>
+                <div id="masteredCards" class="stat-number">0</div>
+            </div>
+
+            <!-- Progress Charts -->
+            <div class="chart-container">
+                <h3>Learning Progress</h3>
+                <canvas id="progressChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Review History</h3>
+                <canvas id="reviewChart"></canvas>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <button onclick="window.location.href='decks.html#manage'" class="action-btn">Create New Card</button>
+                <button onclick="window.location.href='decks.html#study'" class="action-btn">Study Deck</button>
+                <button id="reviewStatsBtn" class="action-btn">Review Statistics</button>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-container">
+                <h3>Recent Activity</h3>
+                <div id="activityList" class="activity-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html> 

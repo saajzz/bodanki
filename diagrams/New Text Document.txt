@@ -1,0 +1,10 @@
+Layered Logical Architecture for Bodanki – UML Package Diagram
+A layered architecture organizes a system into distinct layers, improving modularity, maintainability, and scalability. This structure ensures that each layer is responsible for a specific function, reducing dependencies and making future enhancements easier.
+
+In Bodanki, a digital flashcard learning application, the architecture consists of three key layers:
+
+1️⃣ User Interface Layer (UI Layer) – The frontend (HTML, CSS, JavaScript) provides the graphical interface for users. It handles interactions like deck creation, flashcard flipping, and study sessions, sending and receiving data via RESTful API calls to the backend.
+
+2️⃣ Domain Objects Layer (Business Logic Layer) – This layer processes core application logic, such as flashcard and deck management, user authentication, and study session tracking. It ensures data validation and enforces business rules. Future features like spaced repetition and study analytics will be integrated here.
+
+3️⃣ Technical Services Layer (Infrastructure Layer) – This layer includes PostgreSQL for data storage, JWT authentication for security, and Node.js + Express for backend API services. It ensures secure authentication, data persistence, and API request handling efficiently.
